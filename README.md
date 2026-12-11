@@ -1,6 +1,6 @@
 # Hi, I'm Jake 👋
 
-I'm an infrastructure engineer in Denver, CO. I build small Go command-line tools for the chores that outgrow a shell script, like carving a network into subnets or installing binaries straight from GitHub releases. I also automate the upkeep of my own repos: Dependabot updates merge in a planned order, and no pull request can skip a version bump it calls for. Lately I've been sharpening how I work with AI coding agents, and I keep my instructions and skills for them in the open.
+I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly small Go CLIs for chores like subnet math, comparing server lists and installing release binaries. They also hold [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot), my personal AI skill library, built to support the way I like to work.
 
 ## 🧰 Toolbox
 
