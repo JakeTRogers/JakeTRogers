@@ -21,16 +21,16 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 ## 🛠️ Projects
 
 <!-- projects:start -->
-| Project | What it does | Latest release |
+| Project | What it does | Latest version |
 | --- | --- | --- |
 | [depflow](https://github.com/JakeTRogers/depflow) | Automate dependabot updates | [v3.1.0](https://github.com/JakeTRogers/depflow/releases/tag/v3.1.0) · Dec 11, 2026 |
 | [timeBuddy](https://github.com/JakeTRogers/timeBuddy) | CLI-based version of World Time Buddy | [v2.0.10](https://github.com/JakeTRogers/timeBuddy/releases/tag/v2.0.10) · Dec 11, 2026 |
 | [subnetCalc](https://github.com/JakeTRogers/subnetCalc) | subnet calculator | [v1.1.9](https://github.com/JakeTRogers/subnetCalc/releases/tag/v1.1.9) · Dec 11, 2026 |
 | [getRelease](https://github.com/JakeTRogers/getRelease) | Go CLI for downloading & installing GitHub release binaries | [v2.0.0](https://github.com/JakeTRogers/getRelease/releases/tag/v2.0.0) · Dec 11, 2026 |
+| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated GitHub Copilot prompts, agents, instructions, and skills. | [v1.4.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v1.4.0) · Dec 11, 2026 |
+| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v4.9.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v4.9.0) · Dec 10, 2026 |
 | [goDiffIt](https://github.com/JakeTRogers/goDiffIt) | Compare files using boolean set operations | [v2.0.3](https://github.com/JakeTRogers/goDiffIt/releases/tag/v2.0.3) · Nov 28, 2026 |
-| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [gitstatusd-v1.5.5-1](https://github.com/JakeTRogers/dotfiles/releases/tag/gitstatusd-v1.5.5-1) · Nov 27, 2026 |
 | [version-bump-checker](https://github.com/JakeTRogers/version-bump-checker) | — | [v1.0.0](https://github.com/JakeTRogers/version-bump-checker/releases/tag/v1.0.0) · Nov 26, 2026 |
-| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated GitHub Copilot prompts, agents, instructions, and skills. | — |
 <!-- projects:end -->
 
 ## 🔀 Recently merged

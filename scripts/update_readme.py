@@ -30,7 +30,7 @@ import urllib.request
 from collections.abc import Iterable, Mapping
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 
@@ -44,10 +44,17 @@ SEARCH_WINDOW = 50
 # Public repos to leave out of the projects table, by name.
 HIDDEN_REPOS: frozenset[str] = frozenset()
 
+# Tags fetched per repo, newest first, when looking for its latest version.
+TAG_WINDOW = 20
+
+# A plain version tag: v1.2.3 or 1.2.3. It leaves out prereleases (v2.0.0-rc1),
+# moving major tags (v1) and tags for side artifacts (gitstatusd-v1.5.5-1).
+VERSION_TAG = re.compile(r"v?(\d+)\.(\d+)\.(\d+)")
+
 DEFAULT_README = Path(__file__).resolve().parent.parent / "README.md"
 
 QUERY = """
-query($login: String!, $search: String!, $window: Int!) {
+query($login: String!, $search: String!, $window: Int!, $tags: Int!) {
   user(login: $login) {
     repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER,
                  isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
@@ -58,6 +65,16 @@ query($login: String!, $search: String!, $window: Int!) {
         isArchived
         pushedAt
         latestRelease { tagName url publishedAt }
+        refs(refPrefix: "refs/tags/", first: $tags,
+             orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
+          nodes {
+            name
+            target {
+              ... on Tag { tagger { date } }
+              ... on Commit { committedDate }
+            }
+          }
+        }
       }
     }
   }
@@ -117,19 +134,57 @@ def replace_section(text: str, name: str, body: str) -> str:
     return pattern.sub(lambda _: f"{start}\n{body}\n{end}", text)
 
 
+class Version(NamedTuple):
+    tag: str
+    url: str
+    date: str | None
+
+
+def latest_version(repo: Mapping[str, Any]) -> Version | None:
+    """The repo's highest plain version tag, linked to its release if it has one.
+
+    Repos that tag versions without publishing releases still get a version,
+    and a tag that isn't a plain version never wins, even when GitHub marks its
+    release as the latest.
+    """
+    candidates: dict[str, Version] = {}
+    for ref in (repo.get("refs") or {}).get("nodes") or []:
+        if VERSION_TAG.fullmatch(ref["name"]):
+            target = ref.get("target") or {}
+            date = (target.get("tagger") or {}).get("date") or target.get(
+                "committedDate"
+            )
+            url = f"{repo['url']}/releases/tag/{ref['name']}"
+            candidates[ref["name"]] = Version(ref["name"], url, date)
+    release = repo.get("latestRelease")
+    if release and VERSION_TAG.fullmatch(release["tagName"]):
+        candidates[release["tagName"]] = Version(
+            release["tagName"], release["url"], release["publishedAt"]
+        )
+    if not candidates:
+        return None
+    return max(candidates.values(), key=lambda version: _version_key(version.tag))
+
+
+def _version_key(tag: str) -> tuple[int, ...]:
+    match = VERSION_TAG.fullmatch(tag)
+    assert match is not None
+    return tuple(int(part) for part in match.groups())
+
+
 def render_projects(repos: Iterable[Mapping[str, Any]], login: str) -> str:
-    """A table of public repos, most recently released first."""
+    """A table of public repos, most recently versioned first."""
     shown = [
-        repo
+        (repo, latest_version(repo))
         for repo in repos
         if not repo["isArchived"]
         and repo["name"].lower() != login.lower()
         and repo["name"] not in HIDDEN_REPOS
     ]
     shown.sort(
-        key=lambda repo: (
-            (repo.get("latestRelease") or {}).get("publishedAt") or "",
-            repo.get("pushedAt") or "",
+        key=lambda item: (
+            (item[1] and item[1].date) or "",
+            item[0].get("pushedAt") or "",
         ),
         reverse=True,
     )
@@ -137,18 +192,16 @@ def render_projects(repos: Iterable[Mapping[str, Any]], login: str) -> str:
         return "_No public projects yet._"
 
     rows = [
-        "| Project | What it does | Latest release |",
+        "| Project | What it does | Latest version |",
         "| --- | --- | --- |",
     ]
-    for repo in shown:
-        release = repo.get("latestRelease")
-        if release:
-            version = (
-                f"[{md_escape(release['tagName'])}]({release['url']})"
-                f" · {format_date(release['publishedAt'])}"
-            )
-        else:
+    for repo, latest in shown:
+        if latest is None:
             version = "—"
+        else:
+            version = f"[{md_escape(latest.tag)}]({latest.url})"
+            if latest.date:
+                version += f" · {format_date(latest.date)}"
         project = f"[{md_escape(repo['name'])}]({repo['url']})"
         description = md_escape(repo.get("description") or "") or "—"
         rows.append(f"| {project} | {description} | {version} |")
@@ -213,6 +266,7 @@ def fetch(login: str, token: str) -> dict[str, Any]:
             "login": login,
             "search": f"author:{login} is:pr is:merged is:public sort:updated-desc",
             "window": SEARCH_WINDOW,
+            "tags": TAG_WINDOW,
         },
     }
     request = urllib.request.Request(

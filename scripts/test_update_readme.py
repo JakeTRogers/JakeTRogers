@@ -17,6 +17,7 @@ def repo(
     archived=False,
     pushed="2026-01-01T00:00:00Z",
     release=None,
+    tags=(),
 ):
     return {
         "name": name,
@@ -25,6 +26,7 @@ def repo(
         "isArchived": archived,
         "pushedAt": pushed,
         "latestRelease": release,
+        "refs": {"nodes": list(tags)},
     }
 
 
@@ -34,6 +36,88 @@ def release(tag, published):
         "url": f"https://example.test/{tag}",
         "publishedAt": published,
     }
+
+
+def tag(name, date, *, annotated=True):
+    """A tag ref as GraphQL returns it: annotated tags carry a tagger date."""
+    target = {"tagger": {"date": date}} if annotated else {"committedDate": date}
+    return {"name": name, "target": target}
+
+
+class LatestVersionTest(unittest.TestCase):
+    def test_tag_without_release_links_its_tag_page(self):
+        version = ur.latest_version(
+            repo(
+                "skills",
+                tags=[
+                    tag("v1.4.0", "2026-12-11T00:00:00Z"),
+                    tag("v1.3.0", "2026-12-10T00:00:00Z"),
+                ],
+            )
+        )
+        self.assertEqual(
+            version,
+            ur.Version(
+                "v1.4.0", f"{GH}/skills/releases/tag/v1.4.0", "2026-12-11T00:00:00Z"
+            ),
+        )
+
+    def test_ignores_tags_that_are_not_plain_versions(self):
+        version = ur.latest_version(
+            repo(
+                "dotfiles",
+                release=release("gitstatusd-v1.5.5-1", "2026-12-12T00:00:00Z"),
+                tags=[
+                    tag("v5.0.0-rc1", "2026-12-12T00:00:00Z"),
+                    tag("v5", "2026-12-12T00:00:00Z", annotated=False),
+                    tag("gitstatusd-v1.5.5-1", "2026-12-12T00:00:00Z"),
+                    tag("v4.9.0", "2026-12-10T00:00:00Z"),
+                ],
+            )
+        )
+        self.assertEqual(version.tag, "v4.9.0")
+
+    def test_prefers_the_release_page_for_the_same_tag(self):
+        version = ur.latest_version(
+            repo(
+                "tool",
+                release=release("v2.0.10", "2026-12-11T16:00:00Z"),
+                tags=[tag("v2.0.10", "2026-12-11T15:59:00Z")],
+            )
+        )
+        self.assertEqual(
+            version,
+            ur.Version(
+                "v2.0.10", "https://example.test/v2.0.10", "2026-12-11T16:00:00Z"
+            ),
+        )
+
+    def test_compares_versions_numerically_not_by_date(self):
+        version = ur.latest_version(
+            repo(
+                "tool",
+                tags=[
+                    tag("v2.0.9", "2026-12-11T00:00:00Z"),
+                    tag("v2.0.10", "2026-12-01T00:00:00Z"),
+                    tag("v10.0.0", "2026-01-01T00:00:00Z"),
+                ],
+            )
+        )
+        self.assertEqual(version.tag, "v10.0.0")
+
+    def test_lightweight_tag_uses_its_commit_date(self):
+        version = ur.latest_version(
+            repo("tool", tags=[tag("1.2.3", "2026-05-05T00:00:00Z", annotated=False)])
+        )
+        self.assertEqual(version.date, "2026-05-05T00:00:00Z")
+
+    def test_none_without_a_version(self):
+        self.assertIsNone(ur.latest_version(repo("tool")))
+        self.assertIsNone(
+            ur.latest_version(
+                repo("tool", release=release("nightly", "2026-12-11T00:00:00Z"))
+            )
+        )
 
 
 def pr(title, repo_name, merged, *, owner=LOGIN, number=1):
@@ -96,17 +180,18 @@ class ReplaceSectionTest(unittest.TestCase):
 
 
 class RenderProjectsTest(unittest.TestCase):
-    def test_orders_by_release_then_push_and_hides_archived_and_profile(self):
+    def test_orders_by_version_date_then_push_and_hides_archived_and_profile(self):
         table = ur.render_projects(
             [
-                repo("old-release", release=release("v1", "2026-01-01T00:00:00Z")),
-                repo("no-release-recent", pushed="2026-06-01T00:00:00Z"),
-                repo("new-release", release=release("v2", "2026-05-01T00:00:00Z")),
-                repo("no-release-old", pushed="2025-01-01T00:00:00Z"),
+                repo("old-release", release=release("v1.0.0", "2026-01-01T00:00:00Z")),
+                repo("unversioned-recent", pushed="2026-06-01T00:00:00Z"),
+                repo("new-release", release=release("v2.0.0", "2026-05-01T00:00:00Z")),
+                repo("tag-only", tags=[tag("v0.3.0", "2026-03-01T00:00:00Z")]),
+                repo("unversioned-old", pushed="2025-01-01T00:00:00Z"),
                 repo(
                     "archived",
                     archived=True,
-                    release=release("v9", "2026-12-01T00:00:00Z"),
+                    release=release("v9.0.0", "2026-12-01T00:00:00Z"),
                 ),
                 repo(LOGIN.lower()),
             ],
@@ -116,8 +201,27 @@ class RenderProjectsTest(unittest.TestCase):
             line.split("]")[0].removeprefix("| [") for line in table.splitlines()[2:]
         ]
         self.assertEqual(
-            names, ["new-release", "old-release", "no-release-recent", "no-release-old"]
+            names,
+            [
+                "new-release",
+                "tag-only",
+                "old-release",
+                "unversioned-recent",
+                "unversioned-old",
+            ],
         )
+
+    def test_header_names_the_version_column(self):
+        table = ur.render_projects([repo("tool")], LOGIN)
+        self.assertEqual(
+            table.splitlines()[0], "| Project | What it does | Latest version |"
+        )
+
+    def test_tag_without_date_shows_just_the_tag(self):
+        row = ur.render_projects(
+            [repo("tool", tags=[{"name": "v1.0.0", "target": {}}])], LOGIN
+        ).splitlines()[2]
+        self.assertTrue(row.endswith(f"| [v1.0.0]({GH}/tool/releases/tag/v1.0.0) |"))
 
     def test_row_format(self):
         table = ur.render_projects(
