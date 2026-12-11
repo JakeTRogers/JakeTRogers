@@ -1,0 +1,57 @@
+name: Update README
+
+"on":
+  schedule:
+    - cron: "17 6 * * *"  # daily, 06:17 UTC
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - scripts/**
+      - .github/workflows/update-readme.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Refresh generated sections
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run tests
+        run: python3 -m unittest discover -s scripts -v
+
+      - name: Regenerate README
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_readme.py
+
+      # Commit through the contents API rather than git push: GitHub signs
+      # API commits made with the workflow token, so they show as Verified.
+      - name: Commit README
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "README.md is already up to date."
+            exit 0
+          fi
+          git diff -- README.md
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/README.md" \
+            -f message="docs(readme): refresh generated sections" \
+            -f content="$(base64 -w0 README.md)" \
+            -f sha="$(git rev-parse HEAD:README.md)" \
+            -f branch="${GITHUB_REF_NAME}" \
+            --jq '.commit.html_url'
