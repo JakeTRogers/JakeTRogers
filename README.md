@@ -23,11 +23,11 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 <!-- projects:start -->
 | Project | What it does | Latest version |
 | --- | --- | --- |
-| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v5.2.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v5.2.0) · Dec 13, 2026 |
-| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated GitHub Copilot prompts, agents, instructions, and skills. | [v1.6.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v1.6.0) · Dec 13, 2026 |
+| [timeBuddy](https://github.com/JakeTRogers/timeBuddy) | CLI-based version of World Time Buddy | [v2.0.12](https://github.com/JakeTRogers/timeBuddy/releases/tag/v2.0.12) · Dec 14, 2026 |
+| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v5.3.1](https://github.com/JakeTRogers/dotfiles/releases/tag/v5.3.1) · Dec 14, 2026 |
+| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated GitHub Copilot prompts, agents, instructions, and skills. | [v2.0.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v2.0.0) · Dec 14, 2026 |
 | [getRelease](https://github.com/JakeTRogers/getRelease) | Install command-line tools straight from GitHub releases. Upgrade them all with one command. | [v2.1.1](https://github.com/JakeTRogers/getRelease/releases/tag/v2.1.1) · Dec 13, 2026 |
 | [goDiffIt](https://github.com/JakeTRogers/goDiffIt) | Compare files using boolean set operations | [v2.0.5](https://github.com/JakeTRogers/goDiffIt/releases/tag/v2.0.5) · Dec 13, 2026 |
-| [timeBuddy](https://github.com/JakeTRogers/timeBuddy) | CLI-based version of World Time Buddy | [v2.0.11](https://github.com/JakeTRogers/timeBuddy/releases/tag/v2.0.11) · Dec 13, 2026 |
 | [depflow](https://github.com/JakeTRogers/depflow) | Automate dependabot updates | [v3.2.1](https://github.com/JakeTRogers/depflow/releases/tag/v3.2.1) · Dec 13, 2026 |
 | [subnetCalc](https://github.com/JakeTRogers/subnetCalc) | subnet calculator | [v1.1.10](https://github.com/JakeTRogers/subnetCalc/releases/tag/v1.1.10) · Dec 13, 2026 |
 | [version-bump-checker](https://github.com/JakeTRogers/version-bump-checker) | Action to detect the need for a version bump. | [v1.0.0](https://github.com/JakeTRogers/version-bump-checker/releases/tag/v1.0.0) · Nov 26, 2026 |
@@ -36,12 +36,12 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 ## 🔀 Recently merged
 
 <!-- merged:start -->
+- **fix(omz): print ghm's tag reminder last; let /pr open the pull request** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/284) · Dec 14, 2026
+- **feat(skills)!: replace the pull-request skill with pr** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/59) · Dec 14, 2026
+- **build(vscode): let Peacock colour the activity bar** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/283) · Dec 14, 2026
+- **Save agents from noisy output, repeated checks and half-read tickets** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/281) · Dec 14, 2026
 - **sysup skips the OS upgrade unless named; move omz and vim pins** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/274) · Dec 14, 2026
 - **Stop fixup folds that lose files; tighten agent commit rules** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/272) · Dec 14, 2026
-- **Leave commit policy to the global instructions and check skills in CI** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/56) · Dec 14, 2026
-- **Fix silent omz failures and installer gaps, and fold fixups safely** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/268) · Dec 13, 2026
-- **docs: record that the global instructions own commit policy** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/54) · Dec 13, 2026
-- **Make the skills agree on who commits and folds fixups** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/42) · Dec 13, 2026
 <!-- merged:end -->
 
 <sub>The project table and merge list refresh daily through [a GitHub Action](https://github.com/JakeTRogers/JakeTRogers/actions/workflows/update-readme.yml).</sub>
