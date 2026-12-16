@@ -23,12 +23,12 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 <!-- projects:start -->
 | Project | What it does | Latest version |
 | --- | --- | --- |
+| [depflow](https://github.com/JakeTRogers/depflow) | Automate dependabot updates | [v3.3.0](https://github.com/JakeTRogers/depflow/releases/tag/v3.3.0) · Dec 16, 2026 |
+| [getRelease](https://github.com/JakeTRogers/getRelease) | Install command-line tools straight from GitHub releases. Upgrade them all with one command. | [v2.3.1](https://github.com/JakeTRogers/getRelease/releases/tag/v2.3.1) · Dec 16, 2026 |
+| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v7.0.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v7.0.0) · Dec 15, 2026 |
+| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated agent instructions and skills. | [v3.0.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v3.0.0) · Dec 15, 2026 |
 | [timeBuddy](https://github.com/JakeTRogers/timeBuddy) | CLI-based version of World Time Buddy | [v2.0.12](https://github.com/JakeTRogers/timeBuddy/releases/tag/v2.0.12) · Dec 14, 2026 |
-| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v5.3.1](https://github.com/JakeTRogers/dotfiles/releases/tag/v5.3.1) · Dec 14, 2026 |
-| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated GitHub Copilot prompts, agents, instructions, and skills. | [v2.0.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v2.0.0) · Dec 14, 2026 |
-| [getRelease](https://github.com/JakeTRogers/getRelease) | Install command-line tools straight from GitHub releases. Upgrade them all with one command. | [v2.1.1](https://github.com/JakeTRogers/getRelease/releases/tag/v2.1.1) · Dec 13, 2026 |
 | [goDiffIt](https://github.com/JakeTRogers/goDiffIt) | Compare files using boolean set operations | [v2.0.5](https://github.com/JakeTRogers/goDiffIt/releases/tag/v2.0.5) · Dec 13, 2026 |
-| [depflow](https://github.com/JakeTRogers/depflow) | Automate dependabot updates | [v3.2.1](https://github.com/JakeTRogers/depflow/releases/tag/v3.2.1) · Dec 13, 2026 |
 | [subnetCalc](https://github.com/JakeTRogers/subnetCalc) | subnet calculator | [v1.1.10](https://github.com/JakeTRogers/subnetCalc/releases/tag/v1.1.10) · Dec 13, 2026 |
 | [version-bump-checker](https://github.com/JakeTRogers/version-bump-checker) | Action to detect the need for a version bump. | [v1.0.0](https://github.com/JakeTRogers/version-bump-checker/releases/tag/v1.0.0) · Nov 26, 2026 |
 <!-- projects:end -->
@@ -36,12 +36,12 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 ## 🔀 Recently merged
 
 <!-- merged:start -->
-- **fix(omz): print ghm's tag reminder last; let /pr open the pull request** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/284) · Dec 14, 2026
-- **feat(skills)!: replace the pull-request skill with pr** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/59) · Dec 14, 2026
-- **build(vscode): let Peacock colour the activity bar** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/283) · Dec 14, 2026
-- **Save agents from noisy output, repeated checks and half-read tickets** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/281) · Dec 14, 2026
-- **sysup skips the OS upgrade unless named; move omz and vim pins** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/274) · Dec 14, 2026
-- **Stop fixup folds that lose files; tighten agent commit rules** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/272) · Dec 14, 2026
+- **Print each PR's result as it finishes, and mark status lines with color and emoji** — [depflow](https://github.com/JakeTRogers/depflow/pull/74) · Dec 16, 2026
+- **feat(omz): add repos, and color help, messages and fzf** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/294) · Dec 16, 2026
+- **Print less by default, and mark status lines with color and emoji** — [getRelease](https://github.com/JakeTRogers/getRelease/pull/84) · Dec 16, 2026
+- **Say when a Binary is Shadowed or not on PATH** — [getRelease](https://github.com/JakeTRogers/getRelease/pull/82) · Dec 15, 2026
+- **feat(agents): have agents commit new changes themselves** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/285) · Dec 15, 2026
+- **feat(skills)!: shrink conventional-commit and have it commit** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/61) · Dec 15, 2026
 <!-- merged:end -->
 
 <sub>The project table and merge list refresh daily through [a GitHub Action](https://github.com/JakeTRogers/JakeTRogers/actions/workflows/update-readme.yml).</sub>
