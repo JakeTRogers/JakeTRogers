@@ -23,10 +23,10 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 <!-- projects:start -->
 | Project | What it does | Latest version |
 | --- | --- | --- |
+| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v7.2.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v7.2.0) · Dec 17, 2026 |
+| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated agent instructions and skills. | [v3.1.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v3.1.0) · Dec 17, 2026 |
 | [depflow](https://github.com/JakeTRogers/depflow) | Automate dependabot updates | [v3.3.0](https://github.com/JakeTRogers/depflow/releases/tag/v3.3.0) · Dec 16, 2026 |
 | [getRelease](https://github.com/JakeTRogers/getRelease) | Install command-line tools straight from GitHub releases. Upgrade them all with one command. | [v2.3.1](https://github.com/JakeTRogers/getRelease/releases/tag/v2.3.1) · Dec 16, 2026 |
-| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v7.0.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v7.0.0) · Dec 15, 2026 |
-| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated agent instructions and skills. | [v3.0.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v3.0.0) · Dec 15, 2026 |
 | [timeBuddy](https://github.com/JakeTRogers/timeBuddy) | CLI-based version of World Time Buddy | [v2.0.12](https://github.com/JakeTRogers/timeBuddy/releases/tag/v2.0.12) · Dec 14, 2026 |
 | [goDiffIt](https://github.com/JakeTRogers/goDiffIt) | Compare files using boolean set operations | [v2.0.5](https://github.com/JakeTRogers/goDiffIt/releases/tag/v2.0.5) · Dec 13, 2026 |
 | [subnetCalc](https://github.com/JakeTRogers/subnetCalc) | subnet calculator | [v1.1.10](https://github.com/JakeTRogers/subnetCalc/releases/tag/v1.1.10) · Dec 13, 2026 |
@@ -36,12 +36,12 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 ## 🔀 Recently merged
 
 <!-- merged:start -->
+- **feat(agents): say which gh commands read an issue and a pull request** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/299) · Dec 18, 2026
+- **docs(agents): close tickets once their work is done** — [depflow](https://github.com/JakeTRogers/depflow/pull/76), [getRelease](https://github.com/JakeTRogers/getRelease/pull/87), [goDiffIt](https://github.com/JakeTRogers/goDiffIt/pull/98), [subnetCalc](https://github.com/JakeTRogers/subnetCalc/pull/146), [timeBuddy](https://github.com/JakeTRogers/timeBuddy/pull/143), [version-bump-checker](https://github.com/JakeTRogers/version-bump-checker/pull/6) · Dec 18, 2026
+- **fix(skills): close tracker tickets by hand and cut the GitHub tracker template's detours** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/63) · Dec 18, 2026
+- **feat(rtm-cli): install rtm in Full mode, with its zsh completion** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/296) · Dec 17, 2026
 - **Print each PR's result as it finishes, and mark status lines with color and emoji** — [depflow](https://github.com/JakeTRogers/depflow/pull/74) · Dec 16, 2026
 - **feat(omz): add repos, and color help, messages and fzf** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/294) · Dec 16, 2026
-- **Print less by default, and mark status lines with color and emoji** — [getRelease](https://github.com/JakeTRogers/getRelease/pull/84) · Dec 16, 2026
-- **Say when a Binary is Shadowed or not on PATH** — [getRelease](https://github.com/JakeTRogers/getRelease/pull/82) · Dec 15, 2026
-- **feat(agents): have agents commit new changes themselves** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/285) · Dec 15, 2026
-- **feat(skills)!: shrink conventional-commit and have it commit** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/61) · Dec 15, 2026
 <!-- merged:end -->
 
 <sub>The project table and merge list refresh daily through [a GitHub Action](https://github.com/JakeTRogers/JakeTRogers/actions/workflows/update-readme.yml).</sub>
