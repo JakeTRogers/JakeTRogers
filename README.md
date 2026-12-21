@@ -23,8 +23,8 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 <!-- projects:start -->
 | Project | What it does | Latest version |
 | --- | --- | --- |
-| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v8.0.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v8.0.0) · Dec 18, 2026 |
-| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated agent instructions and skills. | [v3.1.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v3.1.0) · Dec 17, 2026 |
+| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v8.1.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v8.1.0) · Dec 20, 2026 |
+| [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated agent instructions and skills. | [v3.2.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v3.2.0) · Dec 20, 2026 |
 | [depflow](https://github.com/JakeTRogers/depflow) | Automate dependabot updates | [v3.3.0](https://github.com/JakeTRogers/depflow/releases/tag/v3.3.0) · Dec 16, 2026 |
 | [getRelease](https://github.com/JakeTRogers/getRelease) | Install command-line tools straight from GitHub releases. Upgrade them all with one command. | [v2.3.1](https://github.com/JakeTRogers/getRelease/releases/tag/v2.3.1) · Dec 16, 2026 |
 | [timeBuddy](https://github.com/JakeTRogers/timeBuddy) | CLI-based version of World Time Buddy | [v2.0.12](https://github.com/JakeTRogers/timeBuddy/releases/tag/v2.0.12) · Dec 14, 2026 |
@@ -36,12 +36,12 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 ## 🔀 Recently merged
 
 <!-- merged:start -->
+- **feat(omz): cool down sysup's uv upgrades, and fold Fixups alike in gresign and gwtland** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/308) · Dec 20, 2026
+- **feat(skills): land implement-spec tickets without extra round trips** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/67) · Dec 20, 2026
 - **feat!: add gshp and more Tab previews, pin fzf-git.sh, and make Copilot's bash an Agent shell** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/304) · Dec 19, 2026
 - **docs: map the skills' workflow and dependencies, and add a justfile** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/65) · Dec 18, 2026
 - **feat(agents): say which gh commands read an issue and a pull request** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/299) · Dec 18, 2026
 - **docs(agents): close tickets once their work is done** — [depflow](https://github.com/JakeTRogers/depflow/pull/76), [getRelease](https://github.com/JakeTRogers/getRelease/pull/87), [goDiffIt](https://github.com/JakeTRogers/goDiffIt/pull/98), [subnetCalc](https://github.com/JakeTRogers/subnetCalc/pull/146), [timeBuddy](https://github.com/JakeTRogers/timeBuddy/pull/143), [version-bump-checker](https://github.com/JakeTRogers/version-bump-checker/pull/6) · Dec 18, 2026
-- **fix(skills): close tracker tickets by hand and cut the GitHub tracker template's detours** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/63) · Dec 18, 2026
-- **feat(rtm-cli): install rtm in Full mode, with its zsh completion** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/296) · Dec 17, 2026
 <!-- merged:end -->
 
 <sub>The project table and merge list refresh daily through [a GitHub Action](https://github.com/JakeTRogers/JakeTRogers/actions/workflows/update-readme.yml).</sub>
