@@ -23,8 +23,8 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 <!-- projects:start -->
 | Project | What it does | Latest version |
 | --- | --- | --- |
-| [getRelease](https://github.com/JakeTRogers/getRelease) | Install command-line tools straight from GitHub releases. Upgrade them all with one command. | [v2.4.0](https://github.com/JakeTRogers/getRelease/releases/tag/v2.4.0) · Dec 23, 2026 |
-| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v9.0.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v9.0.0) · Dec 22, 2026 |
+| [getRelease](https://github.com/JakeTRogers/getRelease) | Install command-line tools straight from GitHub releases. Upgrade them all with one command. | [v2.6.0](https://github.com/JakeTRogers/getRelease/releases/tag/v2.6.0) · Dec 23, 2026 |
+| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v9.1.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v9.1.0) · Dec 23, 2026 |
 | [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated agent instructions and skills. | [v3.2.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v3.2.0) · Dec 20, 2026 |
 | [depflow](https://github.com/JakeTRogers/depflow) | Automate dependabot updates | [v3.3.0](https://github.com/JakeTRogers/depflow/releases/tag/v3.3.0) · Dec 16, 2026 |
 | [timeBuddy](https://github.com/JakeTRogers/timeBuddy) | CLI-based version of World Time Buddy | [v2.0.12](https://github.com/JakeTRogers/timeBuddy/releases/tag/v2.0.12) · Dec 14, 2026 |
@@ -36,12 +36,12 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 ## 🔀 Recently merged
 
 <!-- merged:start -->
+- **Find a Binary by its name without .exe, and list what the tests don't catch** — [getRelease](https://github.com/JakeTRogers/getRelease/pull/115) · Dec 23, 2026
+- **feat: have gship open a missing pull request and wait before the tag, and fix agents' word splitting, landings and pushes** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/326) · Dec 23, 2026
+- **Make the Asset choice in one module, and fix six bugs** — [getRelease](https://github.com/JakeTRogers/getRelease/pull/111) · Dec 23, 2026
 - **ci(actions): require every smoke job and name it by package manager** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/322) · Dec 23, 2026
 - **fix(getRelease)!: install with the install.sh its releases attach, and drop the tar and gzip Tools** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/321) · Dec 23, 2026
 - **Adopt what a review of similar tools turned up** — [getRelease](https://github.com/JakeTRogers/getRelease/pull/100) · Dec 23, 2026
-- **feat(omz): add repopull, fetch and fast-forward many repositories** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/318) · Dec 22, 2026
-- **feat: add gship, ghurl, grd, wtf and fzf pickers for GitHub; name tmux windows by repository and recolor the bar** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/316) · Dec 21, 2026
-- **feat(omz): cool down sysup's uv upgrades, and fold Fixups alike in gresign and gwtland** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/308) · Dec 20, 2026
 <!-- merged:end -->
 
 <sub>The project table and merge list refresh daily through [a GitHub Action](https://github.com/JakeTRogers/JakeTRogers/actions/workflows/update-readme.yml).</sub>
