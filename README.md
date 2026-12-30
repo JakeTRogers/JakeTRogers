@@ -23,7 +23,7 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 <!-- projects:start -->
 | Project | What it does | Latest version |
 | --- | --- | --- |
-| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v9.3.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v9.3.0) · Dec 28, 2026 |
+| [dotfiles](https://github.com/JakeTRogers/dotfiles) | Linux profile dotfiles | [v9.4.0](https://github.com/JakeTRogers/dotfiles/releases/tag/v9.4.0) · Dec 29, 2026 |
 | [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot) | Selfishly opinionated agent instructions and skills. | [v4.0.0](https://github.com/JakeTRogers/my-awesome-copilot/releases/tag/v4.0.0) · Dec 27, 2026 |
 | [getRelease](https://github.com/JakeTRogers/getRelease) | Install command-line tools straight from GitHub releases. Upgrade them all with one command. | [v2.6.0](https://github.com/JakeTRogers/getRelease/releases/tag/v2.6.0) · Dec 23, 2026 |
 | [depflow](https://github.com/JakeTRogers/depflow) | Automate dependabot updates | [v3.3.0](https://github.com/JakeTRogers/depflow/releases/tag/v3.3.0) · Dec 16, 2026 |
@@ -36,12 +36,12 @@ I'm an SRE in Denver, CO. My personal repos hold the tools I find useful, mostly
 ## 🔀 Recently merged
 
 <!-- merged:start -->
+- **feat(omz): have gship run the pull request agent one-shot** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/335) · Dec 30, 2026
+- **docs: say that pr needs its plugin prefix in Claude Code** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/73) · Dec 29, 2026
 - **feat(omz): tag versions that uv and pep621 keep in czt** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/332) · Dec 28, 2026
 - **feat: have gship redo an outdated bump commit and pull request, and share Claude Code's settings between machines** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/330) · Dec 28, 2026
 - **feat(skills)!: remove promptly skill** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/71) · Dec 27, 2026
 - **feat(skills): publish the skills as the jtr Claude plugin** — [my-awesome-copilot](https://github.com/JakeTRogers/my-awesome-copilot/pull/70) · Dec 27, 2026
-- **Find a Binary by its name without .exe, and list what the tests don't catch** — [getRelease](https://github.com/JakeTRogers/getRelease/pull/115) · Dec 23, 2026
-- **feat: have gship open a missing pull request and wait before the tag, and fix agents' word splitting, landings and pushes** — [dotfiles](https://github.com/JakeTRogers/dotfiles/pull/326) · Dec 23, 2026
 <!-- merged:end -->
 
 <sub>The project table and merge list refresh daily through [a GitHub Action](https://github.com/JakeTRogers/JakeTRogers/actions/workflows/update-readme.yml).</sub>
